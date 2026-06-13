@@ -145,9 +145,13 @@ h1 em{font-style:italic;color:var(--red)}
 /* Active card: bright + red glow shadow */
 .cf-card.act .cf-face{
   box-shadow:
-    0 0 0 1px rgba(255,255,255,0.15),
-    0 40px 100px rgba(0,0,0,1),
-    0 0 80px rgba(139,26,26,0.5);
+    0 0 0 1px rgba(255,255,255,0.18),
+    0 50px 120px rgba(0,0,0,1),
+    0 0 100px rgba(139,26,26,0.6);
+}
+.cf-card.act{
+  /* Scale active card up — makes it broader and taller */
+  transform-origin: center center;
 }
 .cf-card.act .cf-face img{filter:brightness(1) saturate(1.05)}
 /* Side cards: dim progressively */
@@ -692,7 +696,7 @@ function makeCF(data, stageId, curId, styId, ttlId, dotsId, lbId, prevId, nextId
 
       if (off === 0) {
         tx  = 0;
-        tz  = 0;
+        tz  = 80;   /* push active card TOWARD viewer */
         ry  = 0;
         op  = 1;
         bri = 1;
@@ -722,10 +726,11 @@ function makeCF(data, stageId, curId, styId, ttlId, dotsId, lbId, prevId, nextId
         bri = Math.max(0.3, 1 - abs * 0.1);
       }
 
+      var scale = (off === 0) ? ' scale(1.38)' : '';
       card.style.transform =
         'translateX(' + tx + 'px) ' +
         'translateZ(' + tz + 'px) ' +
-        'rotateY(' + ry + 'deg)';
+        'rotateY(' + ry + 'deg)' + scale;
       card.style.opacity = op;
       card.style.zIndex  = 100 - abs;
 
